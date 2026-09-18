@@ -1,9 +1,10 @@
 'use client'
 
 import { Trash2, Menu, X } from 'lucide-react'
-import { Card, Button } from '@/components/ui'
+
 import { Flex, Stack } from '@/components/layout'
 import { ThemeToggle } from '@/components/theme'
+import { Card, Button } from '@/components/ui'
 
 interface ChatHeaderProps {
   onClearChat: () => void
@@ -13,12 +14,12 @@ interface ChatHeaderProps {
   showSidebar?: boolean
 }
 
-export function ChatHeader({ 
-  onClearChat, 
-  messageCount, 
+export function ChatHeader({
+  onClearChat,
+  messageCount,
   conversationTitle,
   onToggleSidebar,
-  showSidebar = true
+  showSidebar = true,
 }: ChatHeaderProps) {
   return (
     <Card variant="elevated" className="mb-4 glass-effect">
@@ -30,7 +31,7 @@ export function ChatHeader({
               variant="ghost"
               size="icon"
               onClick={onToggleSidebar}
-              title={showSidebar ? "隐藏侧边栏" : "显示侧边栏"}
+              title={showSidebar ? '隐藏侧边栏' : '显示侧边栏'}
             >
               {showSidebar ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </Button>
@@ -46,16 +47,14 @@ export function ChatHeader({
             基于 Next.js 15 和 Vercel AI SDK 构建 • 支持多轮对话
           </p>
           {messageCount > 0 && (
-            <p className="text-xs text-muted-foreground">
-              当前对话 {messageCount} 条消息
-            </p>
+            <p className="text-xs text-muted-foreground">当前对话 {messageCount} 条消息</p>
           )}
         </Stack>
-        
+
         {/* 右侧：操作按钮 */}
         <Flex gap="sm" align="center">
           <ThemeToggle />
-          
+
           {messageCount > 0 && (
             <Button
               variant="ghost"

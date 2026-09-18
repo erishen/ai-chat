@@ -1,9 +1,11 @@
 'use client'
 
-import { useEffect, useRef, memo } from 'react'
-import { Message } from '@/types/chat'
-import { ChatMessage } from './ChatMessage'
 import { Bot, Loader2 } from 'lucide-react'
+import { useEffect, useRef, memo } from 'react'
+
+import { Message } from '@/types/chat'
+
+import { ChatMessage } from './ChatMessage'
 
 interface ChatMessagesProps {
   messages: Message[]
@@ -31,10 +33,10 @@ export const ChatMessages = memo(function ChatMessages({ messages, isLoading }: 
         </div>
       ) : (
         <>
-          {messages.map((message) => (
+          {messages.map(message => (
             <ChatMessage key={message.id} message={message} />
           ))}
-          
+
           {isLoading && (
             <div className="flex items-start space-x-3">
               <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center shrink-0">

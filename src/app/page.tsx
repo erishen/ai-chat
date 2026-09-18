@@ -1,20 +1,21 @@
 'use client'
 
+import { Send, Database } from 'lucide-react'
 import { useState } from 'react'
+
 import { ChatHeader } from '@/components/ChatHeader'
 import { ChatMessages } from '@/components/ChatMessages'
 import { ConversationSidebar } from '@/components/ConversationSidebar'
+import { Container } from '@/components/layout'
 import { RAGPanel } from '@/components/RAGPanel'
+import { Card, Button, Textarea } from '@/components/ui'
 import { useMultiTurnChat } from '@/hooks/useMultiTurnChat'
 import { Message } from '@/types/chat'
-import { Send, Database } from 'lucide-react'
-import { Container, Flex } from '@/components/layout'
-import { Card, Button, Textarea } from '@/components/ui'
 
 export default function Home() {
   const [showSidebar, setShowSidebar] = useState(true)
   const [showRAGPanel, setShowRAGPanel] = useState(false)
-  
+
   const {
     messages,
     input,
@@ -28,7 +29,7 @@ export default function Home() {
     switchConversation,
     deleteConversation,
     clearCurrentConversation,
-    isInitialized
+    isInitialized,
   } = useMultiTurnChat()
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -50,7 +51,7 @@ export default function Home() {
     role: msg.role as 'user' | 'assistant',
     content: msg.content,
     timestamp: new Date(),
-    conversationId: currentConversationId || undefined
+    conversationId: currentConversationId || undefined,
   }))
 
   // 等待客户端初始化完成
@@ -82,7 +83,7 @@ export default function Home() {
       {/* 主聊天区域 */}
       <div className="flex-1 flex flex-col">
         <Container size="full" className="h-full flex flex-col py-4">
-          <ChatHeader 
+          <ChatHeader
             onClearChat={clearCurrentConversation}
             messageCount={messages.length}
             conversationTitle={currentConversation?.title}
@@ -106,7 +107,7 @@ export default function Home() {
           {/* RAG面板 */}
           {showRAGPanel && (
             <div className="mb-4">
-              <RAGPanel 
+              <RAGPanel
                 currentQuery={input.trim()}
                 onDocumentChange={() => {
                   // 文档变化时可以做一些处理，比如重新搜索
@@ -115,12 +116,13 @@ export default function Home() {
             </div>
           )}
 
-          <Card variant="elevated" padding="none" className="flex-1 overflow-hidden flex flex-col glass-effect">
-            <ChatMessages 
-              messages={typedMessages}
-              isLoading={isLoading}
-            />
-            
+          <Card
+            variant="elevated"
+            padding="none"
+            className="flex-1 overflow-hidden flex flex-col glass-effect"
+          >
+            <ChatMessages messages={typedMessages} isLoading={isLoading} />
+
             {/* Chat Input */}
             <div className="border-t border-border p-4">
               <form onSubmit={handleSubmit} className="flex space-x-2">

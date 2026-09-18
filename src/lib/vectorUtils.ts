@@ -12,19 +12,23 @@
 export function cosineSimilarity(vecA: number[], vecB: number[]): number {
   if (vecA.length !== vecB.length) {
     console.warn(`Vector length mismatch: vecA=${vecA.length}, vecB=${vecB.length}`)
-    
+
     // 如果向量长度不同，尝试对齐到较短的长度
     const minLength = Math.min(vecA.length, vecB.length)
     if (minLength === 0) {
       return 0
     }
-    
+
     // 截取或填充向量到相同长度
-    const alignedVecA = vecA.length > minLength ? vecA.slice(0, minLength) : 
-                        [...vecA, ...new Array(minLength - vecA.length).fill(0)]
-    const alignedVecB = vecB.length > minLength ? vecB.slice(0, minLength) : 
-                        [...vecB, ...new Array(minLength - vecB.length).fill(0)]
-    
+    const alignedVecA =
+      vecA.length > minLength
+        ? vecA.slice(0, minLength)
+        : [...vecA, ...new Array(minLength - vecA.length).fill(0)]
+    const alignedVecB =
+      vecB.length > minLength
+        ? vecB.slice(0, minLength)
+        : [...vecB, ...new Array(minLength - vecB.length).fill(0)]
+
     return calculateCosineSimilarity(alignedVecA, alignedVecB)
   }
 
@@ -104,17 +108,18 @@ export function normalizeVector(vector: number[]): number[] {
  */
 export function generateSimpleEmbedding(text: string, vocabulary?: string[]): number[] {
   // 简单的文本预处理
-  const words = text.toLowerCase()
+  const words = text
+    .toLowerCase()
     .replace(/[^\u4e00-\u9fa5a-zA-Z0-9\s]/g, ' ') // 保留中文、英文、数字
     .split(/\s+/)
     .filter(word => word.length > 1)
 
   // 如果没有提供词汇表，使用文本中的词汇
   const vocab = vocabulary || [...new Set(words)]
-  
+
   // 生成词频向量
   const vector = new Array(Math.max(vocab.length, 100)).fill(0)
-  
+
   // 计算词频
   const wordCount: { [key: string]: number } = {}
   words.forEach(word => {
@@ -137,7 +142,7 @@ export function generateSimpleEmbedding(text: string, vocabulary?: string[]): nu
       (text.match(/[？！。]/g) || []).length / text.length, // 标点密度
       (text.match(/[\u4e00-\u9fa5]/g) || []).length / text.length, // 中文字符比例
     ]
-    
+
     for (let i = 0; i < Math.min(remainingDims, features.length); i++) {
       vector[vocab.length + i] = features[i] || 0
     }
@@ -157,14 +162,14 @@ export async function generateOpenAIEmbedding(text: string): Promise<number[]> {
     const aliApiKey = process.env.ALI_API_KEY
     const aliBaseUrl = process.env.ALI_BASE_URL
     const aliModel = process.env.ALI_EMBEDDING_MODEL
-    
+
     if (aliApiKey && aliBaseUrl && aliModel) {
       try {
         console.log('Using Alibaba Cloud embedding API')
         const aliResponse = await fetch(`${aliBaseUrl}/embeddings`, {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${aliApiKey}`,
+            Authorization: `Bearer ${aliApiKey}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
@@ -195,14 +200,14 @@ export async function generateOpenAIEmbedding(text: string): Promise<number[]> {
     // 检查是否使用DeepSeek API
     const baseUrl = process.env.OPENAI_BASE_URL
     const isDeepSeek = baseUrl && baseUrl.includes('deepseek.com')
-    
+
     if (isDeepSeek) {
       // DeepSeek API 目前可能不支持 embeddings 或模型名称不正确
       // 直接使用本地实现以确保功能正常
       console.warn('Using simple embedding for DeepSeek to ensure functionality')
       return generateSimpleEmbedding(text)
     }
-    
+
     // 使用标准 OpenAI API
     const apiUrl = baseUrl ? `${baseUrl}/v1/embeddings` : 'https://api.openai.com/v1/embeddings'
     const model = process.env.OPENAI_EMBEDDING_MODEL || 'text-embedding-3-small'
@@ -210,7 +215,7 @@ export async function generateOpenAIEmbedding(text: string): Promise<number[]> {
     const response = await fetch(apiUrl, {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${apiKey}`,
+        Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({

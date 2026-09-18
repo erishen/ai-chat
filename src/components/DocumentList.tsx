@@ -1,7 +1,8 @@
 'use client'
 
+import { FileText, Trash2, Calendar, FileIcon, Search } from 'lucide-react'
 import React, { useState, useEffect } from 'react'
-import { FileText, Trash2, Calendar, FileIcon, Search, Filter } from 'lucide-react'
+
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Input } from '@/components/ui/Input'
@@ -14,11 +15,11 @@ interface DocumentListProps {
   isLoading?: boolean
 }
 
-export function DocumentList({ 
-  documents, 
-  onDelete, 
+export function DocumentList({
+  documents,
+  onDelete,
   onSearch,
-  isLoading = false 
+  isLoading = false,
 }: DocumentListProps) {
   const [searchQuery, setSearchQuery] = useState('')
   const [filteredDocuments, setFilteredDocuments] = useState<Document[]>(documents)
@@ -26,16 +27,17 @@ export function DocumentList({
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc')
 
   useEffect(() => {
-    let filtered = documents.filter(doc => 
-      doc.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      doc.filename.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      doc.metadata?.description?.toLowerCase().includes(searchQuery.toLowerCase())
+    const filtered = documents.filter(
+      doc =>
+        doc.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        doc.filename.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        doc.metadata?.description?.toLowerCase().includes(searchQuery.toLowerCase())
     )
 
     // 排序
     filtered.sort((a, b) => {
       let comparison = 0
-      
+
       switch (sortBy) {
         case 'name':
           comparison = a.title.localeCompare(b.title)
@@ -47,7 +49,7 @@ export function DocumentList({
           comparison = a.size - b.size
           break
       }
-      
+
       return sortOrder === 'asc' ? comparison : -comparison
     })
 
@@ -73,7 +75,7 @@ export function DocumentList({
       month: 'short',
       day: 'numeric',
       hour: '2-digit',
-      minute: '2-digit'
+      minute: '2-digit',
     }).format(new Date(date))
   }
 
@@ -121,14 +123,14 @@ export function DocumentList({
             <Input
               placeholder="搜索文档..."
               value={searchQuery}
-              onChange={(e) => handleSearch(e.target.value)}
+              onChange={e => handleSearch(e.target.value)}
               className="pl-10"
             />
           </div>
-          
+
           <select
             value={`${sortBy}-${sortOrder}`}
-            onChange={(e) => {
+            onChange={e => {
               const [field, order] = e.target.value.split('-')
               setSortBy(field as 'name' | 'date' | 'size')
               setSortOrder(order as 'asc' | 'desc')
@@ -163,15 +165,13 @@ export function DocumentList({
           </div>
         ) : (
           <div className="space-y-2">
-            {filteredDocuments.map((document) => (
+            {filteredDocuments.map(document => (
               <div
                 key={document.id}
                 className="flex items-center gap-3 p-3 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
               >
                 {/* 文件图标 */}
-                <div className="flex-shrink-0">
-                  {getFileIcon(document.fileType)}
-                </div>
+                <div className="flex-shrink-0">{getFileIcon(document.fileType)}</div>
 
                 {/* 文档信息 */}
                 <div className="flex-1 min-w-0">
@@ -183,7 +183,7 @@ export function DocumentList({
                       {document.fileType}
                     </span>
                   </div>
-                  
+
                   <div className="flex items-center gap-4 mt-1 text-sm text-gray-500 dark:text-gray-400">
                     <span className="flex items-center gap-1">
                       <Calendar className="w-3 h-3" />

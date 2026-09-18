@@ -1,8 +1,9 @@
-import { Document, DocumentChunk, SearchResult, RAGContext } from '@/types/rag'
-import { localVectorStore } from './vectorStore'
-import { memoryVectorStore } from './memoryVectorStore'
-import { localStorageVectorStore } from './localStorageVectorStore'
+import { Document, DocumentChunk, RAGContext } from '@/types/rag'
+
 import { documentProcessor } from './documentProcessor'
+import { localStorageVectorStore } from './localStorageVectorStore'
+import { memoryVectorStore } from './memoryVectorStore'
+import { localVectorStore } from './vectorStore'
 
 /**
  * RAG管理器
@@ -20,7 +21,7 @@ export class RAGManager {
     try {
       // 提取文本内容
       const content = await documentProcessor.extractText(file)
-      
+
       // 创建文档对象
       const document: Document = {
         id: this.generateDocumentId(),
@@ -31,15 +32,15 @@ export class RAGManager {
         size: file.size,
         uploadedAt: new Date(),
         metadata: {
-          description: this.generateDescription(content)
-        }
+          description: this.generateDescription(content),
+        },
       }
 
       // 分块处理
       const chunks = documentProcessor.chunkDocument(content, {
         maxChunkSize: 1000,
         overlap: 200,
-        preserveParagraphs: true
+        preserveParagraphs: true,
       })
 
       // 为每个块设置文档ID并生成嵌入向量
@@ -51,16 +52,21 @@ export class RAGManager {
       }
 
       // 存储到向量数据库
-      const vectorStore = this.useLocalStorage ? localStorageVectorStore :
-                         this.useMemoryStore ? memoryVectorStore : localVectorStore
+      const vectorStore = this.useLocalStorage
+        ? localStorageVectorStore
+        : this.useMemoryStore
+          ? memoryVectorStore
+          : localVectorStore
       await vectorStore.addDocument(document, processedChunks)
-      
+
       // 缓存文档
       this.documents.set(document.id, document)
 
       return document
     } catch (error) {
-      throw new Error(`Failed to process document: ${error instanceof Error ? error.message : 'Unknown error'}`)
+      throw new Error(
+        `Failed to process document: ${error instanceof Error ? error.message : 'Unknown error'}`
+      )
     }
   }
 
@@ -69,18 +75,18 @@ export class RAGManager {
    */
   async search(query: string, topK: number = 5): Promise<RAGContext> {
     const startTime = Date.now()
-    
+
     try {
       // 获取所有文档和块数据
       const documents = await this.getAllDocuments()
       const chunks = this.useLocalStorage ? (localStorageVectorStore as any).getAllChunks() : []
-      
+
       if (documents.length === 0 || chunks.length === 0) {
         return {
           query,
           results: [],
           totalResults: 0,
-          searchTime: Date.now() - startTime
+          searchTime: Date.now() - startTime,
         }
       }
 
@@ -94,8 +100,8 @@ export class RAGManager {
           query,
           documents,
           chunks,
-          topK
-        })
+          topK,
+        }),
       })
 
       if (!response.ok) {
@@ -103,14 +109,14 @@ export class RAGManager {
       }
 
       const result = await response.json()
-      
+
       return result
     } catch (error) {
       return {
         query,
         results: [],
         totalResults: 0,
-        searchTime: Date.now() - startTime
+        searchTime: Date.now() - startTime,
       }
     }
   }
@@ -120,8 +126,11 @@ export class RAGManager {
    */
   async deleteDocument(documentId: string): Promise<void> {
     try {
-      const vectorStore = this.useLocalStorage ? localStorageVectorStore :
-                         this.useMemoryStore ? memoryVectorStore : localVectorStore
+      const vectorStore = this.useLocalStorage
+        ? localStorageVectorStore
+        : this.useMemoryStore
+          ? memoryVectorStore
+          : localVectorStore
       await vectorStore.deleteDocument(documentId)
       this.documents.delete(documentId)
     } catch (error) {
@@ -144,7 +153,7 @@ export class RAGManager {
       if (this.documents.size === 0) {
         await this.loadDocumentsFromStore()
       }
-      
+
       return Array.from(this.documents.values())
     }
   }
@@ -153,8 +162,11 @@ export class RAGManager {
    * 获取文档数量
    */
   async getDocumentCount(): Promise<number> {
-    const vectorStore = this.useLocalStorage ? localStorageVectorStore :
-                       this.useMemoryStore ? memoryVectorStore : localVectorStore
+    const vectorStore = this.useLocalStorage
+      ? localStorageVectorStore
+      : this.useMemoryStore
+        ? memoryVectorStore
+        : localVectorStore
     return await vectorStore.getDocumentCount()
   }
 
@@ -163,13 +175,13 @@ export class RAGManager {
    */
   async generateChatContext(query: string, maxResults: number = 3): Promise<string> {
     const ragContext = await this.search(query, maxResults)
-    
+
     if (ragContext.results.length === 0) {
       return ''
     }
 
     let context = '基于以下相关文档信息回答用户问题：\n\n'
-    
+
     ragContext.results.forEach((result, index) => {
       context += `文档${index + 1}：${result.document.title}\n`
       context += `内容：${result.chunk.content}\n`
@@ -177,7 +189,7 @@ export class RAGManager {
     })
 
     context += '请基于上述文档内容回答用户问题，如果文档中没有相关信息，请说明并提供一般性建议。'
-    
+
     return context
   }
 
@@ -216,7 +228,7 @@ export class RAGManager {
 
   private getFileType(filename: string): 'pdf' | 'txt' | 'md' | 'docx' {
     const extension = filename.split('.').pop()?.toLowerCase()
-    
+
     switch (extension) {
       case 'pdf':
         return 'pdf'

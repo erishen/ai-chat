@@ -1,7 +1,8 @@
 'use client'
 
-import React, { useState, useRef } from 'react'
 import { Upload, File, X, AlertCircle } from 'lucide-react'
+import React, { useState, useRef } from 'react'
+
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 
@@ -12,11 +13,11 @@ interface DocumentUploadProps {
   maxSize?: number // in MB
 }
 
-export function DocumentUpload({ 
-  onUpload, 
+export function DocumentUpload({
+  onUpload,
   isUploading = false,
   acceptedTypes = ['.txt', '.md', '.pdf', '.docx'],
-  maxSize = 10
+  maxSize = 10,
 }: DocumentUploadProps) {
   const [dragActive, setDragActive] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -36,7 +37,7 @@ export function DocumentUpload({
     e.preventDefault()
     e.stopPropagation()
     setDragActive(false)
-    
+
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       handleFile(e.dataTransfer.files[0])
     }
@@ -89,11 +90,14 @@ export function DocumentUpload({
         </div>
 
         <div
+          role="button"
+          tabIndex={0}
           className={`
             relative border-2 border-dashed rounded-lg p-8 text-center transition-colors
-            ${dragActive 
-              ? 'border-blue-500 bg-blue-50 dark:bg-blue-950' 
-              : 'border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500'
+            ${
+              dragActive
+                ? 'border-blue-500 bg-blue-50 dark:bg-blue-950'
+                : 'border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500'
             }
             ${isUploading ? 'opacity-50 pointer-events-none' : 'cursor-pointer'}
           `}
@@ -102,6 +106,12 @@ export function DocumentUpload({
           onDragOver={handleDrag}
           onDrop={handleDrop}
           onClick={openFileDialog}
+          onKeyDown={e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              openFileDialog()
+            }
+          }}
         >
           <input
             ref={fileInputRef}
@@ -116,7 +126,7 @@ export function DocumentUpload({
             <div className="mx-auto w-12 h-12 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center">
               <File className="w-6 h-6 text-gray-600 dark:text-gray-400" />
             </div>
-            
+
             <div>
               <p className="text-lg font-medium text-gray-900 dark:text-gray-100">
                 {isUploading ? '正在上传...' : '点击或拖拽文件到此处'}

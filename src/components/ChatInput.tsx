@@ -1,9 +1,10 @@
 'use client'
 
-import { useState } from 'react'
 import { Send, Loader2 } from 'lucide-react'
-import { Button, Textarea } from '@/components/ui'
+import { useState } from 'react'
+
 import { Flex } from '@/components/layout'
+import { Button, Textarea } from '@/components/ui'
 
 interface ChatInputProps {
   onSendMessage: (message: string) => void
@@ -16,7 +17,7 @@ export function ChatInput({ onSendMessage, isLoading }: ChatInputProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!input.trim() || isLoading) return
-    
+
     onSendMessage(input)
     setInput('')
   }
@@ -34,7 +35,7 @@ export function ChatInput({ onSendMessage, isLoading }: ChatInputProps) {
         <Flex gap="sm">
           <Textarea
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={e => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="输入您的消息... (Shift + Enter 换行)"
             className="flex-1 min-h-11 max-h-32 resize-none"

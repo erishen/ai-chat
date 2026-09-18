@@ -1,9 +1,10 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
 import { Database, Search, Clock, TrendingUp } from 'lucide-react'
+import React from 'react'
+
 import { Card } from '@/components/ui/Card'
-import { SearchResult, RAGContext } from '@/types/rag'
+import { RAGContext } from '@/types/rag'
 
 interface SearchResultsProps {
   ragContext: RAGContext | null
@@ -94,7 +95,7 @@ export function SearchResults({ ragContext, isSearching = false }: SearchResults
                       {result.document.title}
                     </h4>
                   </div>
-                  
+
                   {result.chunk.metadata?.title && (
                     <p className="text-sm text-gray-600 dark:text-gray-400">
                       章节：{result.chunk.metadata.title}
@@ -103,7 +104,9 @@ export function SearchResults({ ragContext, isSearching = false }: SearchResults
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className={`px-2 py-1 text-xs font-medium rounded-full ${getRelevanceColor(result.relevance)}`}>
+                  <span
+                    className={`px-2 py-1 text-xs font-medium rounded-full ${getRelevanceColor(result.relevance)}`}
+                  >
                     {getRelevanceText(result.relevance)}
                   </span>
                   <div className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
@@ -116,10 +119,9 @@ export function SearchResults({ ragContext, isSearching = false }: SearchResults
               {/* 内容预览 */}
               <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
                 <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-                  {result.chunk.content.length > 300 
+                  {result.chunk.content.length > 300
                     ? result.chunk.content.substring(0, 300) + '...'
-                    : result.chunk.content
-                  }
+                    : result.chunk.content}
                 </p>
               </div>
 
@@ -127,7 +129,9 @@ export function SearchResults({ ragContext, isSearching = false }: SearchResults
               <div className="flex items-center justify-between mt-3 text-xs text-gray-500 dark:text-gray-400">
                 <div className="flex items-center gap-4">
                   <span>块 {result.chunk.chunkIndex + 1}</span>
-                  <span>位置 {result.chunk.startIndex}-{result.chunk.endIndex}</span>
+                  <span>
+                    位置 {result.chunk.startIndex}-{result.chunk.endIndex}
+                  </span>
                   <span className="uppercase">{result.document.fileType}</span>
                 </div>
                 <span>
@@ -135,7 +139,7 @@ export function SearchResults({ ragContext, isSearching = false }: SearchResults
                     month: 'short',
                     day: 'numeric',
                     hour: '2-digit',
-                    minute: '2-digit'
+                    minute: '2-digit',
                   }).format(new Date(result.document.uploadedAt))}
                 </span>
               </div>

@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+
 import { Container, Flex } from '@/components/layout/Container'
 import { Stack, Grid } from '@/components/layout/Stack'
 
@@ -123,7 +124,11 @@ describe('Layout Components with CVA', () => {
     })
 
     it('handles responsive grid correctly', () => {
-      const { container } = render(<Grid cols={4} responsive={true}>Responsive grid</Grid>)
+      const { container } = render(
+        <Grid cols={4} responsive={true}>
+          Responsive grid
+        </Grid>
+      )
       // Should have responsive classes
       expect(container.firstChild).toHaveClass('grid-cols-1')
     })

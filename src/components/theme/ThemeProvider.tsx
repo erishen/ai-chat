@@ -26,10 +26,10 @@ interface ThemeProviderProps {
   storageKey?: string
 }
 
-export function ThemeProvider({ 
-  children, 
+export function ThemeProvider({
+  children,
   defaultTheme = 'system',
-  storageKey = 'theme'
+  storageKey = 'theme',
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(defaultTheme)
   const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light')
@@ -44,21 +44,21 @@ export function ThemeProvider({
 
   useEffect(() => {
     const root = window.document.documentElement
-    
+
     const updateTheme = () => {
       let resolved: 'light' | 'dark' = 'light'
-      
+
       if (theme === 'system') {
         resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
       } else {
         resolved = theme
       }
-      
+
       setResolvedTheme(resolved)
-      
+
       root.classList.remove('light', 'dark')
       root.classList.add(resolved)
-      
+
       // Update meta theme-color
       const metaThemeColor = document.querySelector('meta[name="theme-color"]')
       if (metaThemeColor) {

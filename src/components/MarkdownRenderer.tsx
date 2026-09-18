@@ -1,12 +1,13 @@
 'use client'
 
+import { Copy, Check } from 'lucide-react'
 import { memo, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { oneDark } from 'react-syntax-highlighter/dist/cjs/styles/prism'
-import remarkGfm from 'remark-gfm'
 import rehypeRaw from 'rehype-raw'
-import { Copy, Check } from 'lucide-react'
+import remarkGfm from 'remark-gfm'
+
 import { cn } from '@/lib/utils'
 
 interface MarkdownRendererProps {
@@ -67,9 +68,9 @@ const CodeBlock = memo(function CodeBlock({ children, className, inline }: CodeB
   )
 })
 
-export const MarkdownRenderer = memo(function MarkdownRenderer({ 
-  content, 
-  className 
+export const MarkdownRenderer = memo(function MarkdownRenderer({
+  content,
+  className,
 }: MarkdownRendererProps) {
   return (
     <div className={cn('prose prose-gray dark:prose-invert max-w-none', className)}>
@@ -80,11 +81,7 @@ export const MarkdownRenderer = memo(function MarkdownRenderer({
           code: ({ children, className, ...props }) => {
             const isInline = !className
             return (
-              <CodeBlock
-                className={className}
-                inline={isInline}
-                {...props}
-              >
+              <CodeBlock className={className} inline={isInline} {...props}>
                 {String(children).replace(/\n$/, '')}
               </CodeBlock>
             )
@@ -95,35 +92,21 @@ export const MarkdownRenderer = memo(function MarkdownRenderer({
             </h1>
           ),
           h2: ({ children }) => (
-            <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
-              {children}
-            </h2>
+            <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">{children}</h2>
           ),
           h3: ({ children }) => (
-            <h3 className="text-lg font-medium mb-2 text-gray-900 dark:text-white">
-              {children}
-            </h3>
+            <h3 className="text-lg font-medium mb-2 text-gray-900 dark:text-white">{children}</h3>
           ),
           p: ({ children }) => (
-            <p className="mb-4 text-gray-700 dark:text-gray-300 leading-relaxed">
-              {children}
-            </p>
+            <p className="mb-4 text-gray-700 dark:text-gray-300 leading-relaxed">{children}</p>
           ),
           ul: ({ children }) => (
-            <ul className="mb-4 ml-6 list-disc text-gray-700 dark:text-gray-300">
-              {children}
-            </ul>
+            <ul className="mb-4 ml-6 list-disc text-gray-700 dark:text-gray-300">{children}</ul>
           ),
           ol: ({ children }) => (
-            <ol className="mb-4 ml-6 list-decimal text-gray-700 dark:text-gray-300">
-              {children}
-            </ol>
+            <ol className="mb-4 ml-6 list-decimal text-gray-700 dark:text-gray-300">{children}</ol>
           ),
-          li: ({ children }) => (
-            <li className="mb-1">
-              {children}
-            </li>
-          ),
+          li: ({ children }) => <li className="mb-1">{children}</li>,
           blockquote: ({ children }) => (
             <blockquote className="border-l-4 border-blue-500 pl-4 py-2 mb-4 bg-blue-50 dark:bg-blue-900/20 text-gray-700 dark:text-gray-300 italic">
               {children}
@@ -142,9 +125,7 @@ export const MarkdownRenderer = memo(function MarkdownRenderer({
             </th>
           ),
           td: ({ children }) => (
-            <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">
-              {children}
-            </td>
+            <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">{children}</td>
           ),
           a: ({ children, href }) => (
             <a
@@ -157,14 +138,10 @@ export const MarkdownRenderer = memo(function MarkdownRenderer({
             </a>
           ),
           strong: ({ children }) => (
-            <strong className="font-semibold text-gray-900 dark:text-white">
-              {children}
-            </strong>
+            <strong className="font-semibold text-gray-900 dark:text-white">{children}</strong>
           ),
           em: ({ children }) => (
-            <em className="italic text-gray-700 dark:text-gray-300">
-              {children}
-            </em>
+            <em className="italic text-gray-700 dark:text-gray-300">{children}</em>
           ),
         }}
       >

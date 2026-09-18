@@ -24,7 +24,7 @@ export class ConversationManager {
     try {
       const conversations = this.getAllConversations()
       const existingIndex = conversations.findIndex(c => c.id === conversation.id)
-      
+
       if (existingIndex >= 0) {
         conversations[existingIndex] = conversation
       } else {
@@ -51,7 +51,7 @@ export class ConversationManager {
     try {
       const stored = localStorage.getItem(this.storageKey)
       if (!stored) return []
-      
+
       const conversations = JSON.parse(stored) as Conversation[]
       return conversations.map(conv => ({
         ...conv,
@@ -59,8 +59,8 @@ export class ConversationManager {
         updatedAt: new Date(conv.updatedAt),
         messages: conv.messages.map(msg => ({
           ...msg,
-          timestamp: new Date(msg.timestamp)
-        }))
+          timestamp: new Date(msg.timestamp),
+        })),
       }))
     } catch (error) {
       console.error('Failed to load conversations:', error)
@@ -102,7 +102,7 @@ export class ConversationManager {
       messages: firstMessage ? [firstMessage] : [],
       createdAt: now,
       updatedAt: now,
-      messageCount: firstMessage ? 1 : 0
+      messageCount: firstMessage ? 1 : 0,
     }
 
     this.saveConversation(conversation)
@@ -121,7 +121,7 @@ export class ConversationManager {
       ...conversation,
       ...updates,
       updatedAt: new Date(),
-      messageCount: updates.messages?.length || conversation.messageCount
+      messageCount: updates.messages?.length || conversation.messageCount,
     }
 
     this.saveConversation(updatedConversation)
@@ -137,7 +137,10 @@ export class ConversationManager {
     const updatedMessages = [...conversation.messages, message]
     this.updateConversation(conversationId, {
       messages: updatedMessages,
-      title: conversation.messages.length === 0 ? this.generateTitle(message.content) : conversation.title
+      title:
+        conversation.messages.length === 0
+          ? this.generateTitle(message.content)
+          : conversation.title,
     })
   }
 

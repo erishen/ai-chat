@@ -29,10 +29,11 @@ const localStorageMock = {
   clear: jest.fn(),
 }
 Object.defineProperty(window, 'localStorage', {
-  value: localStorageMock
+  value: localStorageMock,
 })
 
 // Add React for createElement
+// eslint-disable-next-line @typescript-eslint/no-var-requires
 const React = require('react')
 
 // Mock react-markdown and related packages
@@ -45,11 +46,11 @@ jest.mock('react-markdown', () => {
 jest.mock('react-syntax-highlighter', () => ({
   Prism: function MockPrism({ children }) {
     return React.createElement('pre', { 'data-testid': 'code-block' }, children)
-  }
+  },
 }))
 
 jest.mock('react-syntax-highlighter/dist/cjs/styles/prism', () => ({
-  oneDark: {}
+  oneDark: {},
 }))
 
 jest.mock('remark-gfm', () => () => {})

@@ -1,18 +1,18 @@
 import { createOpenAI } from '@ai-sdk/openai'
 import { streamText } from 'ai'
+
 import { defaultChatContext } from '@/lib/chatContext'
-import { ragManager } from '@/lib/ragManager'
 
 // Allow streaming responses up to 30 seconds
 export const maxDuration = 30
 
 export async function POST(req: Request) {
   try {
-    const { messages, enableRAG = true, ragContext: providedRagContext } = await req.json()
+    const { messages, ragContext: providedRagContext } = await req.json()
 
     // 优化消息上下文以支持多轮对话
     const optimizedMessages = defaultChatContext.optimizeContext(messages)
-    
+
     // 如果消息过多，生成对话摘要
     let contextSummary = ''
     if (defaultChatContext.needsOptimization(messages)) {
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
 
     // RAG增强：从客户端传递的上下文
     let ragContext = ''
-    
+
     if (providedRagContext && typeof providedRagContext === 'string') {
       ragContext = providedRagContext
     }
@@ -80,15 +80,14 @@ RAG增强指导：
 
     return result.toDataStreamResponse()
   } catch (error) {
-    
     return new Response(
-      JSON.stringify({ 
+      JSON.stringify({
         error: 'Internal Server Error',
-        message: error instanceof Error ? error.message : 'Unknown error'
-      }), 
-      { 
+        message: error instanceof Error ? error.message : 'Unknown error',
+      }),
+      {
         status: 500,
-        headers: { 'Content-Type': 'application/json' }
+        headers: { 'Content-Type': 'application/json' },
       }
     )
   }

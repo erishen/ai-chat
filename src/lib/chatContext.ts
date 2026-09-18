@@ -32,11 +32,11 @@ export class ChatContextManager {
     if (messages.length === 0) return messages
 
     // 按时间排序（最新的在后面）
-    const sortedMessages = [...messages].sort((a, b) => 
-      new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
+    const sortedMessages = [...messages].sort(
+      (a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
     )
 
-    let optimizedMessages: Message[] = []
+    const optimizedMessages: Message[] = []
     let totalTokens = 0
     let messageCount = 0
 
@@ -46,8 +46,7 @@ export class ChatContextManager {
       const messageTokens = this.estimateTokens(message.content)
 
       // 检查是否超出限制
-      if (messageCount >= this.maxMessages || 
-          totalTokens + messageTokens > this.maxTokens) {
+      if (messageCount >= this.maxMessages || totalTokens + messageTokens > this.maxTokens) {
         break
       }
 
@@ -82,7 +81,7 @@ export class ChatContextManager {
 
     const summary = [
       `对话涉及的主要话题：${Array.from(topics).join('、')}`,
-      `关键讨论点：${keyPoints.slice(0, 3).join('；')}`
+      `关键讨论点：${keyPoints.slice(0, 3).join('；')}`,
     ].join('\n')
 
     return summary
@@ -93,7 +92,8 @@ export class ChatContextManager {
    */
   private extractKeywords(content: string): string[] {
     // 简单的关键词提取逻辑
-    const words = content.split(/[\s，。！？；：、]/g)
+    const words = content
+      .split(/[\s，。！？；：、]/g)
       .filter(word => word.length > 1)
       .slice(0, 5)
     return words
@@ -104,7 +104,8 @@ export class ChatContextManager {
    */
   private extractKeyPoints(content: string): string[] {
     // 简单的要点提取逻辑
-    const sentences = content.split(/[。！？]/)
+    const sentences = content
+      .split(/[。！？]/)
       .filter(sentence => sentence.trim().length > 10)
       .slice(0, 2)
     return sentences
@@ -116,9 +117,7 @@ export class ChatContextManager {
   needsOptimization(messages: Message[]): boolean {
     if (messages.length <= this.maxMessages) return false
 
-    const totalTokens = messages.reduce((sum, msg) => 
-      sum + this.estimateTokens(msg.content), 0
-    )
+    const totalTokens = messages.reduce((sum, msg) => sum + this.estimateTokens(msg.content), 0)
 
     return totalTokens > this.maxTokens
   }
@@ -130,5 +129,5 @@ export class ChatContextManager {
 export const defaultChatContext = new ChatContextManager({
   maxMessages: 20,
   maxTokens: 4000,
-  includeSystemMessage: true
+  includeSystemMessage: true,
 })

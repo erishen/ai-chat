@@ -1,9 +1,10 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+
+import { Avatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Input, Textarea } from '@/components/ui/Input'
-import { Avatar } from '@/components/ui/Avatar'
 
 describe('UI Components with CVA', () => {
   describe('Button', () => {
@@ -114,10 +115,10 @@ describe('UI Components with CVA', () => {
     it('handles user input correctly', async () => {
       const user = userEvent.setup()
       render(<Input placeholder="Type here" />)
-      
+
       const input = screen.getByPlaceholderText('Type here')
       await user.type(input, 'Hello World')
-      
+
       expect(input).toHaveValue('Hello World')
     })
   })

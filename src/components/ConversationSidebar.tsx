@@ -1,11 +1,12 @@
 'use client'
 
-import { useState } from 'react'
-import { Conversation } from '@/types/chat'
-import { Card, Button } from '@/components/ui'
-import { Stack, Flex } from '@/components/layout'
 import { MessageSquare, Trash2, Plus, ChevronLeft, ChevronRight } from 'lucide-react'
+import { useState } from 'react'
+
+import { Stack, Flex } from '@/components/layout'
+import { Card, Button } from '@/components/ui'
 import { cn } from '@/lib/utils'
+import { Conversation } from '@/types/chat'
 
 interface ConversationSidebarProps {
   conversations: Conversation[]
@@ -22,7 +23,7 @@ export function ConversationSidebar({
   onSelectConversation,
   onDeleteConversation,
   onCreateNew,
-  className
+  className,
 }: ConversationSidebarProps) {
   const [isCollapsed, setIsCollapsed] = useState(false)
 
@@ -38,12 +39,15 @@ export function ConversationSidebar({
     return date.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' })
   }
 
-  const groupedConversations = conversations.reduce((groups, conv) => {
-    const date = formatDate(conv.updatedAt)
-    if (!groups[date]) groups[date] = []
-    groups[date].push(conv)
-    return groups
-  }, {} as Record<string, Conversation[]>)
+  const groupedConversations = conversations.reduce(
+    (groups, conv) => {
+      const date = formatDate(conv.updatedAt)
+      if (!groups[date]) groups[date] = []
+      groups[date].push(conv)
+      return groups
+    },
+    {} as Record<string, Conversation[]>
+  )
 
   if (isCollapsed) {
     return (
@@ -57,12 +61,7 @@ export function ConversationSidebar({
           >
             <ChevronRight className="w-4 h-4" />
           </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onCreateNew}
-            title="新建对话"
-          >
+          <Button variant="ghost" size="icon" onClick={onCreateNew} title="新建对话">
             <Plus className="w-4 h-4" />
           </Button>
         </Stack>
@@ -71,9 +70,9 @@ export function ConversationSidebar({
   }
 
   return (
-    <Card 
-      variant="outline" 
-      padding="none" 
+    <Card
+      variant="outline"
+      padding="none"
       className={cn('w-80 h-full overflow-hidden flex flex-col', className)}
     >
       {/* 头部 */}
@@ -81,12 +80,7 @@ export function ConversationSidebar({
         <Flex justify="between" align="center">
           <h2 className="font-semibold text-foreground">对话历史</h2>
           <Flex gap="xs">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={onCreateNew}
-              title="新建对话"
-            >
+            <Button variant="ghost" size="icon" onClick={onCreateNew} title="新建对话">
               <Plus className="w-4 h-4" />
             </Button>
             <Button
@@ -107,12 +101,7 @@ export function ConversationSidebar({
           <div className="p-4 text-center text-muted-foreground">
             <MessageSquare className="w-8 h-8 mx-auto mb-2 opacity-50" />
             <p className="text-sm">暂无对话历史</p>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={onCreateNew}
-              className="mt-2"
-            >
+            <Button variant="outline" size="sm" onClick={onCreateNew} className="mt-2">
               开始新对话
             </Button>
           </div>
@@ -124,9 +113,11 @@ export function ConversationSidebar({
                   {date}
                 </div>
                 <Stack spacing="xs" className="p-2">
-                  {convs.map((conversation) => (
+                  {convs.map(conversation => (
                     <div
                       key={conversation.id}
+                      role="button"
+                      tabIndex={0}
                       className={cn(
                         'group rounded-lg p-3 cursor-pointer transition-colors',
                         'hover:bg-accent/50',
@@ -135,12 +126,16 @@ export function ConversationSidebar({
                           : 'text-foreground'
                       )}
                       onClick={() => onSelectConversation(conversation.id)}
+                      onKeyDown={e => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          onSelectConversation(conversation.id)
+                        }
+                      }}
                     >
                       <Flex justify="between" align="start" gap="sm">
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-medium text-sm truncate">
-                            {conversation.title}
-                          </h3>
+                          <h3 className="font-medium text-sm truncate">{conversation.title}</h3>
                           <p className="text-xs text-muted-foreground mt-1">
                             {conversation.messageCount} 条消息
                           </p>
@@ -148,7 +143,7 @@ export function ConversationSidebar({
                         <Button
                           variant="ghost"
                           size="icon"
-                          onClick={(e) => {
+                          onClick={e => {
                             e.stopPropagation()
                             onDeleteConversation(conversation.id)
                           }}

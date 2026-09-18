@@ -1,5 +1,6 @@
-import { forwardRef, InputHTMLAttributes, TextareaHTMLAttributes } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
+import { forwardRef, InputHTMLAttributes, TextareaHTMLAttributes } from 'react'
+
 import { cn } from '@/lib/utils'
 
 const inputVariants = cva(
@@ -46,13 +47,11 @@ const textareaVariants = cva(
   }
 )
 
-export interface InputProps 
-  extends InputHTMLAttributes<HTMLInputElement>,
-    VariantProps<typeof inputVariants> {}
+export interface InputProps
+  extends InputHTMLAttributes<HTMLInputElement>, VariantProps<typeof inputVariants> {}
 
-export interface TextareaProps 
-  extends TextareaHTMLAttributes<HTMLTextAreaElement>,
-    VariantProps<typeof textareaVariants> {}
+export interface TextareaProps
+  extends TextareaHTMLAttributes<HTMLTextAreaElement>, VariantProps<typeof textareaVariants> {}
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, variant, inputSize, type, ...props }, ref) => {

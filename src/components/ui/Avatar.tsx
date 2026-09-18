@@ -1,5 +1,6 @@
-import { forwardRef, HTMLAttributes } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
+import { forwardRef, HTMLAttributes } from 'react'
+
 import { cn } from '@/lib/utils'
 
 const avatarVariants = cva(
@@ -24,18 +25,13 @@ const avatarVariants = cva(
   }
 )
 
-export interface AvatarProps 
-  extends HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof avatarVariants> {}
+export interface AvatarProps
+  extends HTMLAttributes<HTMLDivElement>, VariantProps<typeof avatarVariants> {}
 
 export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
   ({ className, size, variant, children, ...props }, ref) => {
     return (
-      <div
-        ref={ref}
-        className={cn(avatarVariants({ size, variant, className }))}
-        {...props}
-      >
+      <div ref={ref} className={cn(avatarVariants({ size, variant, className }))} {...props}>
         {children}
       </div>
     )
@@ -48,6 +44,7 @@ export const AvatarImage = forwardRef<HTMLImageElement, React.ImgHTMLAttributes<
   ({ className, ...props }, ref) => (
     <img
       ref={ref}
+      alt=""
       className={cn('aspect-square h-full w-full object-cover', className)}
       {...props}
     />

@@ -1,11 +1,13 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { DocumentUpload } from './DocumentUpload'
-import { DocumentList } from './DocumentList'
-import { SearchResults } from './SearchResults'
+
 import { ragManager } from '@/lib/ragManager'
 import { Document, RAGContext } from '@/types/rag'
+
+import { DocumentList } from './DocumentList'
+import { DocumentUpload } from './DocumentUpload'
+import { SearchResults } from './SearchResults'
 
 interface RAGPanelProps {
   onDocumentChange?: () => void
@@ -67,7 +69,7 @@ export function RAGPanel({ onDocumentChange, currentQuery }: RAGPanelProps) {
       await ragManager.deleteDocument(documentId)
       setDocuments(prev => prev.filter(doc => doc.id !== documentId))
       onDocumentChange?.()
-      
+
       // 如果删除的文档在当前搜索结果中，重新搜索
       if (ragContext && ragContext.results.some(result => result.document.id === documentId)) {
         if (currentQuery) {
@@ -112,10 +114,7 @@ export function RAGPanel({ onDocumentChange, currentQuery }: RAGPanelProps) {
 
       {/* 搜索结果 */}
       {(ragContext || isSearching) && (
-        <SearchResults
-          ragContext={ragContext}
-          isSearching={isSearching}
-        />
+        <SearchResults ragContext={ragContext} isSearching={isSearching} />
       )}
 
       {/* 文档列表 */}
