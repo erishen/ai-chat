@@ -8,10 +8,10 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'AI Chat - 智能聊天助手',
+  title: 'AI Chat - 智能聊天与 RAG 知识库',
   description:
-    '基于 Next.js 15 和 Vercel AI SDK 构建的智能聊天应用，支持实时对话、流式响应，提供优质的 AI 交互体验',
-  keywords: ['AI聊天', '人工智能', 'ChatGPT', '智能助手', 'Next.js', 'React'],
+    '基于 Next.js 15 和 Vercel AI SDK 构建的 AI 应用，支持多轮对话与流式响应，并内置 RAG 文档知识库：上传文档即可基于文档内容检索问答',
+  keywords: ['AI聊天', 'RAG', '知识库问答', '文档检索', '人工智能', '智能助手', 'Next.js', 'React'],
   authors: [{ name: 'AI Chat Team' }],
   creator: 'AI Chat Team',
   publisher: 'AI Chat',
@@ -19,15 +19,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'zh_CN',
-    url: 'https://your-domain.com',
-    title: 'AI Chat - 智能聊天助手',
-    description: '基于 Next.js 15 和 Vercel AI SDK 构建的智能聊天应用',
+    url: 'https://chat.erishen.cn',
+    title: 'AI Chat - 智能聊天与 RAG 知识库',
+    description: 'Next.js 15 + Vercel AI SDK 构建，支持多轮对话、流式响应与 RAG 文档知识库问答',
     siteName: 'AI Chat',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Chat - 智能聊天助手',
-    description: '基于 Next.js 15 和 Vercel AI SDK 构建的智能聊天应用',
+    title: 'AI Chat - 智能聊天与 RAG 知识库',
+    description: 'Next.js 15 + Vercel AI SDK 构建，支持多轮对话、流式响应与 RAG 文档知识库问答',
   },
 }
 
