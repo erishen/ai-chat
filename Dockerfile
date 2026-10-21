@@ -1,5 +1,5 @@
 # Next.js 生产环境镜像
-FROM node:20-alpine3.20 AS deps
+FROM node:24-alpine AS deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
@@ -10,7 +10,7 @@ RUN sed -i '/"prepare":/d' package.json || true
 RUN HUSKY=0 npm ci --omit=dev && npm cache clean --force
 
 # 构建应用
-FROM node:20-alpine3.20 AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY package*.json ./
@@ -23,7 +23,7 @@ RUN apk add --no-cache python3 make g++
 RUN npm run build
 
 # 生产环境
-FROM node:20-alpine3.20 AS runner
+FROM node:24-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
