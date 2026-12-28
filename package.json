@@ -44,7 +44,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.503.0",
-    "next": "15.5.9",
+    "next": "15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-markdown": "^9.0.1",
@@ -96,6 +96,24 @@
     "@testing-library/react": {
       "react": "$react",
       "react-dom": "$react-dom"
+    }
+  },
+  "pnpm": {
+    "overrides": {
+      "sharp": "0.35.5",
+      "ws": "8.21.0",
+      "postcss": "8.5.23",
+      "semver": "7.8.6",
+      "minimatch": "11.0.8",
+      "brace-expansion": "5.0.12",
+      "js-yaml": "4.3.2",
+      "cross-spawn": "7.1.1",
+      "fast-uri": "3.1.9",
+      "source-map-js": "1.2.2",
+      "@babel/core": "7.29.6",
+      "parse5": "8.1.1",
+      "prismjs": "1.30.0",
+      "jsondiffpatch": "0.7.6"
     }
   }
 }
